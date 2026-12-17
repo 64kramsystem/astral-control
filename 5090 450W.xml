@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FanService FanNodeCounts="4" IsHybridFan="1"
+            GPUTemp0="50" FanDuty0="40"
+            GPUTemp1="65" FanDuty1="45"
+            GPUTemp2="75" FanDuty2="60"
+            GPUTemp3="85" FanDuty3="100" />
