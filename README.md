@@ -42,6 +42,27 @@ A pin fault shows a red warning in the lower-right corner of the primary screen 
 
 These are warnings only. The app does not throttle clocks, close games or shut down Windows. See [ASUS guidance on connector warnings](https://www.asus.com/support/faq/1055195/).
 
+## Game benchmarks
+
+Both controllers ran separately on the same Astral RTX 5090 OC at **450 W** and **3440 × 1440**. On the warm passes, Astral averaged **2.80 FPS more** in Borderlands 3 and **2.02 FPS less** in Shadow of the Tomb Raider. Neither app led in both games. All figures below are in FPS.
+
+| Game | Pass | Astral avg | GT3 avg | Astral 1% low | GT3 1% low |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Borderlands 3 | First | 216.46 | 211.48 | 123.17 | 107.93 |
+| Borderlands 3 | Warm | 213.01 | 210.21 | 118.87 | 108.90 |
+| Shadow of the Tomb Raider | First | 222.51 | 225.51 | 161.06 | 160.71 |
+| Shadow of the Tomb Raider | Warm | 222.87 | 224.89 | 158.91 | 159.00 |
+
+The tests used Astral 0.1.2 and GPU Tweak III 2.2.4.3, in that order. Astral 0.1.3 uses the same polling and fan control code. Each warm pass followed the first run in the same game session. A disk copy interrupted a GT3 Tomb Raider run. We excluded that run and repeated the pair after a restart. The download includes the earlier clean result too.
+
+- Windows 11 guest with direct access to the card, NVIDIA 621.01, Ryzen 9 9950X3D, 8 cores and 16 threads, 40 GiB RAM.
+- **Borderlands 3** used DX11, Badass, 100% render scale and uncapped FPS.
+- **Shadow of the Tomb Raider** used DX12, TAA, HDR and Ultra ray-traced shadows.
+
+At idle, both apps used the same 24-byte NVAPI request for the six pins. GPU Tweak III’s main process issued it about every 3.0 seconds and its Monitor process about every 3.7 seconds. Astral made one request about every 3.0 seconds.
+
+[Download frame times, polling measurements and methodology](https://github.com/64kramsystem/astral-control/releases/download/v0.1.3/AstralControl-measurements.zip). The 1% low is 1000 divided by the mean duration in milliseconds of the slowest 1% of frames.
+
 ## Build and verification
 
 Run `dotnet build -c Release` with a current .NET SDK. The EXE and XML are in `bin/Release/net48`. Run `makensis setup.nsi` with [NSIS 3](https://nsis.sourceforge.io/) to build `bin/AstralControl-Setup.exe`.
