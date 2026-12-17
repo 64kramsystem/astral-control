@@ -13,6 +13,7 @@ internal sealed class MainForm : Form
     private readonly TextBox filename = new() { ReadOnly = true, BackColor = Color.White };
     private readonly Connector connector = new();
     private readonly NotifyIcon tray;
+    private PinWarning pinWarning;
     private readonly ManualResetEvent stopping = new(false);
     private readonly Thread worker;
     private volatile Settings settings;
@@ -168,8 +169,17 @@ internal sealed class MainForm : Form
             ? "All six readings are within range" : "Low-current warnings start at 25 A total";
         tray.Icon = warning ? SystemIcons.Warning : Icon;
         tray.Text = warning ? "Astral Control • Check GPU" : $"{reading.Cap}    {reading.Fans}";
-        if ((reading.Alerts & ~alerts) != 0)
-            tray.ShowBalloonTip(5000, "Astral Control", reading.Message, ToolTipIcon.Warning);
+        if (Array.Exists(reading.Warnings, value => value != 0))
+        {
+            if (pinWarning == null || pinWarning.IsDisposed) pinWarning = new PinWarning();
+            pinWarning.Display(reading.Message);
+        }
+        else
+        {
+            pinWarning?.Hide();
+            if ((reading.Alerts & ~alerts) != 0)
+                tray.ShowBalloonTip(5000, "Astral Control", reading.Message, ToolTipIcon.Warning);
+        }
         alerts = reading.Alerts;
     }
 
@@ -191,6 +201,7 @@ internal sealed class MainForm : Form
         stopping.Set();
         worker.Join();
         stopping.Dispose();
+        pinWarning?.Dispose();
         base.OnFormClosing(e);
     }
 

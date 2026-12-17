@@ -36,7 +36,9 @@ To customize the curve, copy the bundled XML, edit its `FanService` points, then
 
 Astral reads all six pins at startup and about every three seconds after that. A brief current spike between readings can go undetected. The power cap and GPU temperature are checked every second.
 
-The diagram looks into the GPU socket with the latch up. Red indicates current above the high setting (default 9.2 A). Orange indicates current below the low setting (default 0.1 A), checked only when the six contacts together carry at least 25 A. A new fault triggers a tray notification. The icon stays in a warning state until the readings recover. Missing sensor data shows dashes.
+The diagram looks into the GPU socket with the latch up. Red indicates current above the high setting (default 9.2 A). Orange indicates current below the low setting (default 0.1 A), checked only when the six contacts together carry at least 25 A. Missing sensor data shows dashes.
+
+A pin fault shows a red warning in the lower-right corner of the primary screen without taking keyboard focus. The warning clears when the readings recover. Use borderless fullscreen for games, since exclusive fullscreen can hide other windows.
 
 These are warnings only. The app does not throttle clocks, close games or shut down Windows. See [ASUS guidance on connector warnings](https://www.asus.com/support/faq/1055195/).
 
@@ -46,7 +48,7 @@ Run `dotnet build -c Release` with a current .NET SDK. The EXE and XML are in `b
 
 Power and cooling use [NVML](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceCommands.html). Manual fan control depends on the running app. A normal exit or a temperature or fan error attempts to restore automatic control. A forced process kill cannot run this cleanup.
 
-The read-only sensor request uses the undocumented NVAPI I²C interface described by [Astral Power Monitoring](https://github.com/Timic3/astral-power-monitoring) and [12VHPWR Guard](https://github.com/humza-khalid/12vhpwr-guard/blob/main/astral_i2c.py). Contacts are drawn in register order, assumed to be 6 through 1 from left to right. On an Astral RTX 5090 OC with Windows 11 and NVIDIA driver 621.01, the app read the power limit, temperature and all six currents and ran the bundled fan curve during gaming.
+The read-only sensor request uses the undocumented NVAPI I²C interface described by [Astral Power Monitoring](https://github.com/Timic3/astral-power-monitoring) and [12VHPWR Guard](https://github.com/humza-khalid/12vhpwr-guard/blob/main/astral_i2c.py). In the latch-up view, the six readings from left to right correspond to GPU Tweak III’s Power Detector+ list from pin 6 to pin 1. This order was checked against live readings on an Astral RTX 5090 OC.
 
 ## License
 
