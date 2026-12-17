@@ -27,9 +27,11 @@ internal sealed class Reading
         try { Fans = gpu.UpdateFans(settings); }
         catch (Exception ex) { Alerts |= 2; problems.Add(ex.Message); }
 
-        try
+        var pins = gpu.ReadPins();
+        Amps = pins.Amps;
+        if (pins.Error != null) { Alerts |= 4; problems.Add(pins.Error); }
+        else
         {
-            Amps = gpu.ReadPins();
             Loaded = Amps.Sum() >= 25;
             for (int i = 0; i < Amps.Length; i++)
             {
@@ -43,7 +45,6 @@ internal sealed class Reading
             if (Warnings.Contains(-1))
                 problems.Insert(0, $"Low current: {Amps.Min():0.###} A below {settings.Low} A.");
         }
-        catch (Exception ex) { Alerts |= 4; problems.Add(ex.Message); }
         Message = string.Join(" ", problems);
     }
 }
