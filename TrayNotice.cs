@@ -3,19 +3,21 @@ using System.Windows.Forms;
 
 namespace AstralControl;
 
-// Windows can suppress tray notifications while a game is running.
-internal sealed class PinWarning : Form
+// Windows can suppress native tray notifications.
+internal sealed class TrayNotice : Form
 {
+    private readonly string title;
     private readonly Label message = new() { AutoSize = true, Padding = new Padding(16) };
     protected override bool ShowWithoutActivation => true;
 
-    public PinWarning()
+    public TrayNotice(string title, Color background)
     {
+        this.title = title;
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.Manual;
         ShowInTaskbar = false;
         TopMost = true;
-        BackColor = Color.Firebrick;
+        BackColor = background;
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 11, FontStyle.Bold);
         message.MaximumSize = new Size(420, 0);
@@ -24,7 +26,7 @@ internal sealed class PinWarning : Form
 
     public void Display(string text)
     {
-        message.Text = "Astral Control  ·  12V-2x6 warning\n" + text;
+        message.Text = $"Astral Control  ·  {title}\n{text}";
         ClientSize = message.PreferredSize;
         var area = Screen.PrimaryScreen.WorkingArea;
         Location = new Point(area.Right - Width - 16, area.Bottom - Height - 16);

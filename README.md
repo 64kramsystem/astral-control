@@ -16,7 +16,7 @@ The app uses .NET Framework 4.8 and the NVIDIA driver. A [portable ZIP](https://
 
 ## Use
 
-The saved settings take effect at launch. On first run the cap is **450 W**. If the card is absent, the app requests one tray notification and exits after five seconds. Windows controls notification visibility and duration.
+The saved settings take effect at launch. On first run the cap is **450 W**. If the card is absent, the app shows a blue notice beside the tray for five seconds and exits. This works even when Windows notifications are disabled.
 
 **Apply** saves changes to `%LOCALAPPDATA%\AstralControl\settings.xml`. Closing the window keeps the app running. Click the tray icon to reopen it. Right-click **Exit** to stop monitoring and return both fans to automatic control. Exit leaves the power cap in place.
 

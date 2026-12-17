@@ -13,7 +13,7 @@ internal sealed class MainForm : Form
     private readonly TextBox filename = new() { ReadOnly = true, BackColor = Color.White };
     private readonly Connector connector = new();
     private readonly NotifyIcon tray;
-    private PinWarning pinWarning;
+    private TrayNotice pinWarning;
     private readonly ManualResetEvent stopping = new(false);
     private readonly Thread worker;
     private volatile Settings settings;
@@ -171,7 +171,8 @@ internal sealed class MainForm : Form
         tray.Text = warning ? "Astral Control • Check GPU" : $"{reading.Cap}    {reading.Fans}";
         if (Array.Exists(reading.Warnings, value => value != 0))
         {
-            if (pinWarning == null || pinWarning.IsDisposed) pinWarning = new PinWarning();
+            if (pinWarning == null || pinWarning.IsDisposed)
+                pinWarning = new TrayNotice("12V-2x6 warning", Color.Firebrick);
             pinWarning.Display(reading.Message);
         }
         else

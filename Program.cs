@@ -22,7 +22,7 @@ internal static class Program
             using var gpu = new Gpu();
             if (!gpu.Connect())
             {
-                NotifyAndExit(tray, "No ASUS ROG Astral RTX 5090 found.");
+                NotifyAndExit("No ASUS ROG Astral RTX 5090 found.");
                 return;
             }
 
@@ -45,19 +45,20 @@ internal static class Program
         }
         catch (DllNotFoundException)
         {
-            NotifyAndExit(tray, "No Astral RTX 5090 or NVIDIA driver available.");
+            NotifyAndExit("No Astral RTX 5090 or NVIDIA driver available.");
         }
         catch (Exception ex)
         {
-            NotifyAndExit(tray, ex.Message);
+            NotifyAndExit(ex.Message);
         }
     }
 
-    private static void NotifyAndExit(NotifyIcon tray, string message)
+    private static void NotifyAndExit(string message)
     {
+        using var notice = new TrayNotice("Exiting", Color.FromArgb(0, 103, 184));
         using var timer = new System.Windows.Forms.Timer { Interval = 5000 };
         timer.Tick += (_, _) => Application.ExitThread();
-        tray.ShowBalloonTip(5000, "Astral Control is exiting", message, ToolTipIcon.Info);
+        notice.Display(message);
         timer.Start();
         Application.Run();
     }
