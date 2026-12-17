@@ -4,9 +4,17 @@ A Windows tray app for the ASUS ROG Astral RTX 5090 OC (`10DE:2B85`, subsystem `
 
 ## Install
 
-1. Download `AstralControl-win-x64.zip` from [Releases](https://github.com/64kramsystem/astral-control/releases). Extract **both files** to a permanent folder such as `C:\Program Files\Astral Control`.
-2. Exit GPU Tweak III and disable its automatic startup so the two apps do not compete for control.
-3. Run `AstralControl.exe` and approve elevation. The app uses .NET Framework 4.8 and the NVIDIA driver. It needs no separate service or ASUS software.
+1. Exit GPU Tweak III and disable its automatic startup so the two apps do not compete for control.
+2. Run [AstralControl-Setup.exe](https://github.com/64kramsystem/astral-control/releases/download/v0.1.1/AstralControl-Setup.exe) and approve elevation.
+3. Leave **Start in the tray when I sign in** checked for automatic startup. Click **Install**, then **Finish**.
+
+Setup installs the app and `5090 450W.xml` in `C:\Program Files\Astral Control` and adds a Start menu shortcut. It registers a Task Scheduler entry for the administrator account running setup. The entry launches the app elevated in the tray at sign-in without another UAC prompt. Rerun setup with the checkbox cleared to disable startup.
+
+To uninstall, choose **Exit** from the tray menu, then remove **Astral Control** in **Settings → Apps → Installed apps**. This removes the sign-in task and leaves personal settings intact.
+
+The app uses .NET Framework 4.8 and the NVIDIA driver. A [portable ZIP](https://github.com/64kramsystem/astral-control/releases/download/v0.1.1/AstralControl-win-x64.zip) is also available. Extract both files together and run `AstralControl.exe` manually.
+
+## Use
 
 The saved settings take effect at launch. On first run the cap is **450 W**. If the card is absent, the app requests one tray notification and exits after five seconds. Windows controls notification visibility and duration.
 
@@ -30,26 +38,9 @@ The diagram looks into the GPU socket with the latch up. Red indicates current a
 
 These are warnings only. The app does not throttle clocks, close games or shut down Windows. See [ASUS guidance on connector warnings](https://www.asus.com/support/faq/1055195/).
 
-## Optional sign-in startup
-
-Run this once in an elevated PowerShell window under the account that will use the tray app. Adjust the path if needed.
-
-```powershell
-$exe = 'C:\Program Files\Astral Control\AstralControl.exe'
-if (!(Test-Path -LiteralPath $exe)) { throw "Missing $exe" }
-$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-$action = New-ScheduledTaskAction -Execute $exe -Argument '--tray'
-$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
-$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero)
-Register-ScheduledTask -TaskName 'Astral Control' -Action $action -Trigger $trigger -Principal $principal -Settings $settings
-```
-
-To remove startup, run `Unregister-ScheduledTask -TaskName 'Astral Control'`. To uninstall, exit the app and delete its folder.
-
 ## Build and verification
 
-Run `dotnet build -c Release` with a current .NET SDK. The EXE and XML are in `bin/Release/net48`.
+Run `dotnet build -c Release` with a current .NET SDK. The EXE and XML are in `bin/Release/net48`. Run `makensis setup.nsi` with [NSIS 3](https://nsis.sourceforge.io/) to build `bin/AstralControl-Setup.exe`.
 
 Power and cooling use [NVML](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceCommands.html). Manual fan control depends on the running app. A normal exit or a temperature or fan error attempts to restore automatic control. A forced process kill cannot run this cleanup.
 
