@@ -24,9 +24,9 @@ The saved settings take effect at launch. On first run the cap is **450 W**. If 
 
 `5090 450W.xml` contains the same four points as the Saver 5090 profile in the Windows installer.
 
-| GPU temperature | 50 °C | 65 °C | 75 °C | 85 °C |
-| --- | ---: | ---: | ---: | ---: |
-| Both fan channels | 40% | 45% | 60% | 100% |
+| GPU temperature   | 50 °C | 65 °C | 75 °C | 85 °C |
+| ----------------- | ----: | ----: | ----: | ----: |
+| Both fan channels |   40% |   45% |   60% |  100% |
 
 Below 45 °C the firmware controls the fans. From 45 °C to the first point, the first speed applies. The app interpolates between points and waits five seconds before reducing speed. The percentage shown is the requested speed.
 
