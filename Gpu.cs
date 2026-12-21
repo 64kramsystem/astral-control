@@ -12,8 +12,6 @@ internal sealed class Gpu : IDisposable
     private IntPtr device;
     private bool initialized;
     private readonly Pins sensor = new();
-    private readonly Stopwatch lastPinRead = new();
-    private (decimal[] Amps, string Error) pins;
     private readonly Stopwatch slowing = new();
     private readonly Stopwatch lastWrite = new();
     private int applied = -1;
@@ -65,12 +63,8 @@ internal sealed class Gpu : IDisposable
 
     public (decimal[] Amps, string Error) ReadPins()
     {
-        if (lastPinRead.IsRunning && lastPinRead.ElapsedMilliseconds < 3000) return pins;
-
-        lastPinRead.Restart();
-        try { pins = (sensor.Read(), null); }
-        catch (Exception ex) { pins = (null, ex.Message); }
-        return pins;
+        try { return (sensor.Read(), null); }
+        catch (Exception ex) { return (null, ex.Message); }
     }
 
     public void SetCap(int watts)

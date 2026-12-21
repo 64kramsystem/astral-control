@@ -6,7 +6,7 @@ ManifestDPIAware true
 !include "WordFunc.nsh"
 
 !define NAME "Astral Control"
-!define VERSION "0.1.3"
+!define VERSION "0.1.4"
 !define UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\AstralControl"
 Name "${NAME}"
 OutFile "bin\AstralControl-Setup.exe"
